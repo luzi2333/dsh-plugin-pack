@@ -143,7 +143,7 @@ function cmdOf(p, all) {
   const repo = 'https://github.com/luzi2333/dsh-plugin-pack.git';
   const tail = all ? '--all' : `--id ${p.id}`;
   // PowerShell 一行：没拉过仓库就先拉，再调安装器
-  return `$d="$env:TEMP\\dsh-plugin-pack"; if(!(Test-Path "$d\\scripts\\install.mjs")){git clone --depth 1 ${repo} $d}; node "$d\\scripts\\install.mjs" --profile desktop ${tail}`;
+  return `$d="$env:TEMP\\dsh-plugin-pack"; if(!(Test-Path "$d\\scripts\\install.mjs")){git clone --depth 1 -q ${repo} $d 2>&1 | Out-Null}; node "$d\\scripts\\install.mjs" --profile desktop ${tail}`;
 }
 
 function render(list) {

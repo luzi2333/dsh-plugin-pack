@@ -15,6 +15,8 @@
 2. 点「一键安装」→ 复制的是 **PowerShell 一行命令**：没拉过仓库会自动 clone 到 `%TEMP%\dsh-plugin-pack`，再调安装器 → 在 PowerShell 里粘贴回车
 3. 或点卡片上的 `.cmd` 下载 → 双击运行（同样会自动拉取仓库）
 
+> 首次拉取仓库约 18 MB（含 `local/dsh-bili-whale` 的 13 MB 表情素材），视网络可能需要几分钟；拉过一次后会缓存在 `%TEMP%\dsh-plugin-pack`，之后只需几秒。
+
 **方式二：命令行**
 
 ```bash
