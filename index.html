@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 插件一键安装包</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #111821;
+    --panel-2: #16202c;
+    --line: #22303f;
+    --text: #e6edf5;
+    --dim: #8ba0b5;
+    --accent: #2fd4c2;
+    --accent-2: #39a0ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(1200px 600px at 70% -10%, #12283a 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 14px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; justify-content: space-between; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--dim); margin-top: 6px; font-size: 13px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button, a.btn {
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    padding: 9px 16px; border-radius: 10px; cursor: pointer; font-size: 13px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  button:hover, a.btn:hover { border-color: var(--accent); background: var(--panel-2); }
+  button:active { transform: scale(.97); }
+  button.primary, a.btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #05121a; border-color: transparent; font-weight: 600;
+  }
+  .toolbar { display: flex; gap: 12px; align-items: center; margin: 18px 0 14px; flex-wrap: wrap; }
+  input[type=search] {
+    flex: 1; min-width: 220px; background: var(--panel); border: 1px solid var(--line);
+    color: var(--text); padding: 9px 14px; border-radius: 10px; outline: none; font-size: 13px;
+  }
+  input[type=search]:focus { border-color: var(--accent); }
+  #count { color: var(--dim); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: #2f4a63; transform: translateY(-1px); }
+  .head { display: flex; align-items: center; gap: 10px; }
+  .icon { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; flex: none;
+    background: var(--panel-2); display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-weight: 700; font-size: 15px; border: 1px solid var(--line); }
+  .icon img { width: 100%; height: 100%; object-fit: cover; }
+  .name { font-weight: 600; font-size: 13px; word-break: break-all; line-height: 1.35; }
+  .ver { color: var(--dim); font-size: 11px; margin-top: 2px; }
+  .badge { font-size: 10px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+  .desc { color: var(--dim); font-size: 12px; line-height: 1.55; height: 56px; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .foot { display: flex; gap: 8px; align-items: center; margin-top: auto; }
+  .foot button, .foot a.btn { padding: 7px 12px; font-size: 12px; flex: 1; justify-content: center; }
+  .foot a.btn { flex: 0 0 auto; }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(80px);
+    background: #0d1a24; border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 18px; border-radius: 12px; font-size: 13px; opacity: 0;
+    transition: all .25s; pointer-events: none; z-index: 10; max-width: 90vw;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { margin-top: 40px; color: var(--dim); font-size: 12px; line-height: 1.9; }
+  code { background: var(--panel-2); padding: 1px 6px; border-radius: 6px; color: #b8e4dc; }
+  @media (max-width: 600px) { .wrap { padding: 24px 12px 60px; } h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>DSH 插件一键安装包 <span>26</span></h1>
+      <div class="sub">我的 DeepSeek Harness 插件清单 · 每个都能一键装，也可以一键全装</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="allCopy">一键全装（复制命令）</button>
+      <a class="btn" href="install/install-all.cmd" download>下载 install-all.cmd</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜索插件名或描述…">
+    <span id="count"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <b>怎么用</b><br>
+    1. 点卡片上的「一键安装」，命令会复制到剪贴板 → 在终端（PowerShell / cmd）里粘贴回车。需要本机有 <code>dsh</code> 和 <code>node</code>。<br>
+    2. 或者点「.cmd」，下载后双击运行（默认装到 <code>desktop</code> profile；可在命令行传 <code>web</code> 等）。<br>
+    3. 「一键全装」= 装清单里全部 26 个插件，完成后重启 DSH 生效。<br>
+    <br>
+    仓库里的 <code>scripts/install.mjs</code> 会调 <code>dsh plugin add</code>，并自动把插件写进 <code>dsh.profile.bundles</code>（不然装了也不会加载）。<br>
+    本地插件 <code>dsh-bili-whale</code>、<code>dsh-purge-community</code> 已经打包在仓库的 <code>local/</code> 里。
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const PLUGINS = [{"id": "billion-context", "name": "billion-context", "version": "0.1.219", "description": "A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all you need.", "repo": "https://github.com/ranxianglei/billion-context", "local": false, "icon": ""}, {"id": "browser-skill-dsh-plugin", "name": "@wxg-prc-cpg/browser-skill-dsh-plugin", "version": "0.5.0", "description": "DeepSeek Harness tool plugin that exposes BrowserSkill browser automation (bsk_* tools) to the model", "repo": "https://github.com/Tencent/BrowserSkill", "local": false, "icon": ""}, {"id": "dsh-better-sidebar", "name": "dsh-better-sidebar", "version": "0.33.0", "description": "Better Sidebar for DSH — file tree, editor, changes, tasks and side chat in one column, separate for every conversation. Configure it in Settings → Side card (bottom-left). Also exposes a service other plugins use to register sidebar tabs and file viewers.", "repo": "https://github.com/omdsh-dev/DSH-better-sidebar", "local": false, "icon": "icons/dsh-better-sidebar.svg"}, {"id": "dsh-bili-whale", "name": "dsh-bili-whale", "version": "1.0.1", "description": "DSH B站插件：持续浏览、动态记忆、自我归纳与有证据的心情和分享欲。", "repo": "", "local": true, "icon": "", "localPath": "local/dsh-bili-whale"}, {"id": "dsh-client-ui-skin-maid-atelier", "name": "@smalltailqwq/dsh-client-ui-skin-maid-atelier", "version": "0.1.12", "description": "Two whale maids, navy lace and a chibi sidebar turn DSH into a maid atelier.", "repo": "https://github.com/Small-tailqwq/dsh-deep-whale", "local": false, "icon": ""}, {"id": "dsh-composer-quill", "name": "dsh-composer-quill", "version": "0.31.53", "description": "在 DSH 的输入框里提前把话写好：回合结束后给出下一句，打字时补完后半句，顺手修掉错字和标点。", "repo": "https://github.com/yugyq/dsh-composer-quill", "local": false, "icon": "icons/dsh-composer-quill.svg"}, {"id": "dsh-context", "name": "dsh-context", "version": "0.87.1", "description": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.", "repo": "https://github.com/bowenliang123/dsh-context", "local": false, "icon": "icons/dsh-context.svg"}, {"id": "dsh-cookie-cleaner", "name": "dsh-cookie-cleaner", "version": "0.7.1", "description": "Fixes the 'desktop welcome: Web authentication failed' (HTTP 431) launch failure caused by dsh-auth-* cookie pile-up in the desktop client's Chromium cookie store (random port per launch, ~70 entries overflow the 16KB header cap). Reports leftover entries with the estimated request-header occupancy and how much room is left before 431, and ships a standalone command that purges them once the client is fully closed (backup + atomic transaction, credentials/sessions/plugin config untouched); the settings panel audits your profile's cordis.patch.yml and one-click fixes connection.cookieMaxAgeDays (cookie lifetime, revertible). See README for usage.", "repo": "https://github.com/drscrewdriver/dsh-cookie-cleaner", "local": false, "icon": ""}, {"id": "dsh-guizang-design", "name": "dsh-guizang-design", "version": "0.1.4", "description": "歸藏设计 · DeepSeek Harness 插件：网页 PPT、图文卡片、网页排版、去 AI 味四个 skill，一套设计系统；展示库收着官方示例和你做过的作品，一键做同风格的下一份。", "repo": "https://github.com/op7418/dsh-guizang-design", "local": false, "icon": "icons/dsh-guizang-design.png"}, {"id": "dsh-i-have-adhd", "name": "dsh-i-have-adhd", "version": "1.0.2", "description": "ADHD-friendly output shaping for DeepSeek Harness: one system-prompt section with on/off/status tools, persisted across restarts", "repo": "https://github.com/yongshuai0314/dsh-i-have-adhd", "local": false, "icon": ""}, {"id": "dsh-m", "name": "dsh-m", "version": "0.12.24", "description": "自定义清单的 DSH 插件市场：社区与精选双目录，收录/安装/卸载/升级，agent 工具与 dshm CLI，支持 web 与 desktop。", "repo": "https://github.com/iasiv5/dsh-m", "local": false, "icon": "icons/dsh-m.svg"}, {"id": "dsh-office", "name": "@copylee/dsh-office", "version": "1.2.2", "description": "DeepSeek Harness Office 插件（Windows）：AI 直接在你打开的 Word / Excel / PowerPoint 里改文档，改动实时出现在窗口中，你可以同时编辑；读结构、批量编辑、渲染成图核对、保存。", "repo": "https://github.com/copylee711/dsh-office", "local": false, "icon": "icons/dsh-office.svg"}, {"id": "dsh-ops", "name": "dsh-ops", "version": "0.5.5", "description": "Native file and PTC tools for DSH on Windows x64, Linux x64 and macOS arm64/x64; Windows-only optional Bash payload and host PowerShell integration", "repo": "https://github.com/T-Auto/dsh-ops", "local": false, "icon": "icons/dsh-ops.png"}, {"id": "dsh-plugin-session-purge", "name": "dsh-plugin-session-purge", "version": "1.3.6", "description": "Delete DeepSeek Harness sessions for good - via a recycle bin: move, restore, then the next start wipes the log, projection cache, spill files and workspace accounting.", "repo": "https://github.com/OliYogSothoth/dsh-plugin-session-purge", "local": false, "icon": "icons/dsh-plugin-session-purge.svg"}, {"id": "dsh-pocket", "name": "dsh-pocket", "version": "2.13.2", "description": "把 DeepSeek Harness 装进你的口袋：一个包、一个设置页，手机扫码即同步访问电脑上的 DSH（局域网 + 公网，实时同屏）。", "repo": "https://github.com/shaobeichen/dsh-pocket", "local": false, "icon": ""}, {"id": "dsh-posterflow-ai", "name": "dsh-posterflow-ai", "version": "0.1.3", "description": "DSH plugin: a PosterFlow launcher in the Web sidebar — click 开启生图模式, play a transition video, then open the site.", "repo": "https://github.com/Something11235/dsh-posterflow-ai", "local": false, "icon": ""}, {"id": "dsh-purge-community", "name": "dsh-purge-community", "version": "1.7.14", "description": "让 AI 更专注地辅助学习与动手实验：DSH 附加组件，提供状态自检、提示词与规则管理、本机备份与回滚。", "repo": "https://github.com/kingcharleslzy-ai/dsh-purge", "local": true, "icon": "icons/dsh-purge-community.png", "localPath": "local/dsh-purge-community-1.7.14.tgz"}, {"id": "dsh-qq-onebot", "name": "dsh-qq-onebot", "version": "1.4.0", "description": "QQ channel plugin for DeepSeek Harness via OneBot 11 / NapCat — private chats and group chats with your agent.", "repo": "https://github.com/2710586329/dsh-qq", "local": false, "icon": ""}, {"id": "dsh-qqbot", "name": "@tencent-connect/dsh-qqbot", "version": "0.5.5", "description": "在 QQ 私聊和群聊里直接对话 DeepSeek Harness。 Chat with DeepSeek Harness in QQ private and group chats.", "repo": "https://github.com/tencent-connect/dsh-qqbot", "local": false, "icon": ""}, {"id": "dsh-thinking-lang", "name": "dsh-thinking-lang", "version": "1.0.9", "description": "DSH plugin: set the agent's reasoning language (Settings → General)", "repo": "https://github.com/aymidasing/dsh-thinking-lang", "local": false, "icon": ""}, {"id": "dsh-tui", "name": "@deepseek-harness-tui/dsh-tui", "version": "0.20.2", "description": "Interactive terminal interface for DeepSeek Harness agents, sessions and tools.", "repo": "https://github.com/ccch1mneyyy/dsh-TUI", "local": false, "icon": ""}, {"id": "dsh-univer-office", "name": "dsh-univer-office", "version": "0.6.1", "description": "DSH × Univer integration with a bundled collaboration Gateway and Viewer: inline previews, live floating Worktree windows, and session-end review actions in DeepSeek Harness.", "repo": "https://github.com/dream-num/dsh-univer-office", "local": false, "icon": ""}, {"id": "dsh-whale-widget", "name": "dsh-whale-widget", "version": "0.4.2", "description": "DSH Web 界面右下角的 DeepSeek 余额小鲸鱼挂件:余额/今日已用/峰谷定价、自定义泡泡点击序列(文本/余额/今日/峰谷/图片/随机语句与并列加权选择)、逐行样式与字体、悬浮快捷编辑、音效与每轮消耗、自定义角色/动图/音效、吸附与翻转自定义", "repo": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget", "local": false, "icon": "icons/dsh-whale-widget.png"}, {"id": "dsh-windows-mcp", "name": "dsh-windows-mcp", "version": "0.2.12", "description": "Windows desktop automation for DeepSeek Harness — plugs CursorTouch/Windows-MCP (screenshot, UI automation, input, clipboard, processes, registry) into DSH through the official MCP client bridge.", "repo": "https://github.com/helloHub1212/dsh-windows-mcp", "local": false, "icon": ""}, {"id": "dshmarket", "name": "dshmarket", "version": "1.84.1", "description": "Visual plugin market inside DeepSeek Harness — browse, search, and one-click install community plugins. · DSH 可视化插件市场：逛一逛，点一下，装好。", "repo": "https://github.com/dsh-market/dsh-market", "local": false, "icon": "icons/dshmarket.svg"}, {"id": "superpowers-dsh", "name": "superpowers-dsh", "version": "0.5.0", "description": "Superpowers for the DeepSeek Harness: TDD, debugging, planning, and collaboration skills adapted from obra/superpowers", "repo": "https://github.com/LayneChai/superpowers-dsh", "local": false, "icon": ""}];
+const ICON = new Map(PLUGINS.map(p => [p.id, p.icon || '']));
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+const countEl = document.getElementById('count');
+const toast = document.getElementById('toast');
+
+function toastMsg(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function copy(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function cmdOf(p, all) {
+  return all
+    ? `node scripts/install.mjs --profile desktop --all`
+    : `node scripts/install.mjs --profile desktop --id ${p.id}`;
+}
+
+function render(list) {
+  countEl.textContent = `显示 ${list.length} / ${PLUGINS.length} 个插件`;
+  grid.innerHTML = list.map(p => {
+    const icon = p.icon ? `<img src="${p.icon}" alt="">` : (p.name.replace(/^@/, '').slice(0, 1).toUpperCase());
+    return `<div class="card">
+      <div class="head">
+        <div class="icon">${icon}</div>
+        <div style="min-width:0">
+          <div class="name">${p.name}</div>
+          <div class="ver">${p.version}${p.local ? ' · <span class="badge">本地</span>' : ''}</div>
+        </div>
+      </div>
+      <div class="desc">${p.description || '（没有描述）'}</div>
+      <div class="foot">
+        <button class="primary" data-id="${p.id}">一键安装</button>
+        <a class="btn" href="install/install-${p.id}.cmd" download>.cmd</a>
+      </div>
+    </div>`;
+  }).join('');
+
+  for (const b of grid.querySelectorAll('button[data-id]')) {
+    b.addEventListener('click', async () => {
+      const p = PLUGINS.find(x => x.id === b.dataset.id);
+      const cmd = cmdOf(p);
+      await copy(cmd);
+      b.textContent = '已复制 ✓';
+      setTimeout(() => { b.textContent = '一键安装'; }, 1800);
+      toastMsg(`已复制命令：${cmd}  →  粘贴到终端执行`);
+    });
+  }
+}
+
+q.addEventListener('input', () => {
+  const s = q.value.trim().toLowerCase();
+  render(!s ? PLUGINS : PLUGINS.filter(p =>
+    p.name.toLowerCase().includes(s) || (p.description || '').toLowerCase().includes(s) || p.id.includes(s)));
+});
+
+document.getElementById('allCopy').addEventListener('click', async () => {
+  await copy(cmdOf(null, true));
+  toastMsg('已复制一键全装命令  →  粘贴到终端执行');
+});
+
+render(PLUGINS);
+</script>
+</body>
+</html>
