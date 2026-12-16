@@ -6,7 +6,7 @@
       "id": "billion-context",
       "name": "billion-context",
       "version": "0.1.219",
-      "description": "A context-compression plugin — small context windows (a 100K context is enough), 5x fewer tokens, month-long single sessions (billions of tokens), and compression quality — for all agents: pi, OpenCode, Codex, Claude Code, and more. billion-context is all you need.",
+      "description": "上下文压缩插件：100K 上下文也够用，token 用量降 5 倍，单个会话能开一个月",
       "repo": "https://github.com/ranxianglei/billion-context",
       "local": false,
       "icon": ""
@@ -15,7 +15,7 @@
       "id": "browser-skill-dsh-plugin",
       "name": "@wxg-prc-cpg/browser-skill-dsh-plugin",
       "version": "0.5.0",
-      "description": "DeepSeek Harness tool plugin that exposes BrowserSkill browser automation (bsk_* tools) to the model",
+      "description": "浏览器自动化工具插件：把 BrowserSkill 的 bsk_* 工具（打开、点击、填表、截图）交给模型",
       "repo": "https://github.com/Tencent/BrowserSkill",
       "local": false,
       "icon": ""
@@ -24,7 +24,7 @@
       "id": "dsh-better-sidebar",
       "name": "dsh-better-sidebar",
       "version": "0.33.0",
-      "description": "Better Sidebar for DSH — file tree, editor, changes, tasks and side chat in one column, separate for every conversation. Configure it in Settings → Side card (bottom-left). Also exposes a service other plugins use to register sidebar tabs and file viewers.",
+      "description": "DSH 侧边栏增强：文件树、编辑器、改动、任务、侧边聊天一栏全有，每个会话独立",
       "repo": "https://github.com/omdsh-dev/DSH-better-sidebar",
       "local": false,
       "icon": "icons/dsh-better-sidebar.svg"
@@ -33,7 +33,7 @@
       "id": "dsh-bili-whale",
       "name": "dsh-bili-whale",
       "version": "1.0.1",
-      "description": "DSH B站插件：持续浏览、动态记忆、自我归纳与有证据的心情和分享欲。",
+      "description": "B 站插件：持续浏览、动态记忆、自我归纳，还有有证据的心情和分享欲",
       "repo": "",
       "local": true,
       "icon": "",
@@ -43,7 +43,7 @@
       "id": "dsh-client-ui-skin-maid-atelier",
       "name": "@smalltailqwq/dsh-client-ui-skin-maid-atelier",
       "version": "0.1.12",
-      "description": "Two whale maids, navy lace and a chibi sidebar turn DSH into a maid atelier.",
+      "description": "女仆工坊主题皮肤：两位鲸鱼女仆、海军蓝蕾丝与 Q 版侧边栏，把 DSH 变成女仆工坊",
       "repo": "https://github.com/Small-tailqwq/dsh-deep-whale",
       "local": false,
       "icon": ""
@@ -52,7 +52,7 @@
       "id": "dsh-composer-quill",
       "name": "dsh-composer-quill",
       "version": "0.31.53",
-      "description": "在 DSH 的输入框里提前把话写好：回合结束后给出下一句，打字时补完后半句，顺手修掉错字和标点。",
+      "description": "输入框助手：回合结束后给出下一句，打字时补完后半句，顺手修掉错字和标点",
       "repo": "https://github.com/yugyq/dsh-composer-quill",
       "local": false,
       "icon": "icons/dsh-composer-quill.svg"
@@ -61,7 +61,7 @@
       "id": "dsh-context",
       "name": "dsh-context",
       "version": "0.87.1",
-      "description": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
+      "description": "上下文洞察与管理插件：上下文仪表盘、/context 命令，看清明细与压缩情况",
       "repo": "https://github.com/bowenliang123/dsh-context",
       "local": false,
       "icon": "icons/dsh-context.svg"
@@ -70,7 +70,7 @@
       "id": "dsh-cookie-cleaner",
       "name": "dsh-cookie-cleaner",
       "version": "0.7.1",
-      "description": "Fixes the 'desktop welcome: Web authentication failed' (HTTP 431) launch failure caused by dsh-auth-* cookie pile-up in the desktop client's Chromium cookie store (random port per launch, ~70 entries overflow the 16KB header cap). Reports leftover entries with the estimated request-header occupancy and how much room is left before 431, and ships a standalone command that purges them once the client is fully closed (backup + atomic transaction, credentials/sessions/plugin config untouched); the settings panel audits your profile's cordis.patch.yml and one-click fixes connection.cookieMaxAgeDays (cookie lifetime, revertible). See README for usage.",
+      "description": "修复桌面端欢迎页「Web authentication failed」（HTTP 431）启动失败：dsh-auth-* cookie 堆积导致",
       "repo": "https://github.com/drscrewdriver/dsh-cookie-cleaner",
       "local": false,
       "icon": ""
@@ -79,7 +79,7 @@
       "id": "dsh-guizang-design",
       "name": "dsh-guizang-design",
       "version": "0.1.4",
-      "description": "歸藏设计 · DeepSeek Harness 插件：网页 PPT、图文卡片、网页排版、去 AI 味四个 skill，一套设计系统；展示库收着官方示例和你做过的作品，一键做同风格的下一份。",
+      "description": "歸藏设计：网页 PPT、图文卡片、网页排版、去 AI 味四个 skill，一套设计系统；展示库收着官方示例和你做过的作品，一键做同风格的下一份",
       "repo": "https://github.com/op7418/dsh-guizang-design",
       "local": false,
       "icon": "icons/dsh-guizang-design.png"
@@ -88,7 +88,7 @@
       "id": "dsh-i-have-adhd",
       "name": "dsh-i-have-adhd",
       "version": "1.0.2",
-      "description": "ADHD-friendly output shaping for DeepSeek Harness: one system-prompt section with on/off/status tools, persisted across restarts",
+      "description": "ADHD 友好输出：一个系统提示词分区，on/off/status 工具切换，跨重启持久化",
       "repo": "https://github.com/yongshuai0314/dsh-i-have-adhd",
       "local": false,
       "icon": ""
@@ -97,7 +97,7 @@
       "id": "dsh-m",
       "name": "dsh-m",
       "version": "0.12.24",
-      "description": "自定义清单的 DSH 插件市场：社区与精选双目录，收录/安装/卸载/升级，agent 工具与 dshm CLI，支持 web 与 desktop。",
+      "description": "自定义清单的 DSH 插件市场：社区与精选双目录，收录/安装/卸载/升级，agent 工具与 dshm CLI，支持 web 与 desktop",
       "repo": "https://github.com/iasiv5/dsh-m",
       "local": false,
       "icon": "icons/dsh-m.svg"
@@ -106,7 +106,7 @@
       "id": "dsh-office",
       "name": "@copylee/dsh-office",
       "version": "1.2.2",
-      "description": "DeepSeek Harness Office 插件（Windows）：AI 直接在你打开的 Word / Excel / PowerPoint 里改文档，改动实时出现在窗口中，你可以同时编辑；读结构、批量编辑、渲染成图核对、保存。",
+      "description": "Office 插件（Windows）：AI 直接在你打开的 Word / Excel / PowerPoint 里改文档，改动实时出现在窗口中，你可以同时编辑；读结构、批量编辑、渲染成图核对、保存",
       "repo": "https://github.com/copylee711/dsh-office",
       "local": false,
       "icon": "icons/dsh-office.svg"
@@ -115,7 +115,7 @@
       "id": "dsh-ops",
       "name": "dsh-ops",
       "version": "0.5.5",
-      "description": "Native file and PTC tools for DSH on Windows x64, Linux x64 and macOS arm64/x64; Windows-only optional Bash payload and host PowerShell integration",
+      "description": "原生文件与 PTC 工具：支持 Windows x64、Linux x64 与 macOS arm64/x64；含 Windows 专用可选 Bash 负载",
       "repo": "https://github.com/T-Auto/dsh-ops",
       "local": false,
       "icon": "icons/dsh-ops.png"
@@ -124,7 +124,7 @@
       "id": "dsh-plugin-session-purge",
       "name": "dsh-plugin-session-purge",
       "version": "1.3.6",
-      "description": "Delete DeepSeek Harness sessions for good - via a recycle bin: move, restore, then the next start wipes the log, projection cache, spill files and workspace accounting.",
+      "description": "彻底删除 DSH 会话：先进回收站（移动/恢复），下次启动再清理日志、项目缓存和 spill 文件",
       "repo": "https://github.com/OliYogSothoth/dsh-plugin-session-purge",
       "local": false,
       "icon": "icons/dsh-plugin-session-purge.svg"
@@ -133,7 +133,7 @@
       "id": "dsh-pocket",
       "name": "dsh-pocket",
       "version": "2.13.2",
-      "description": "把 DeepSeek Harness 装进你的口袋：一个包、一个设置页，手机扫码即同步访问电脑上的 DSH（局域网 + 公网，实时同屏）。",
+      "description": "把 DeepSeek Harness 装进你的口袋：一个包、一个设置页，手机扫码即同步访问电脑上的 DSH（局域网 + 公网，实时同屏）",
       "repo": "https://github.com/shaobeichen/dsh-pocket",
       "local": false,
       "icon": ""
@@ -142,7 +142,7 @@
       "id": "dsh-posterflow-ai",
       "name": "dsh-posterflow-ai",
       "version": "0.1.3",
-      "description": "DSH plugin: a PosterFlow launcher in the Web sidebar — click 开启生图模式, play a transition video, then open the site.",
+      "description": "PosterFlow 启动器：侧边栏「开启生图模式」→ 过场视频 → 打开作图站点",
       "repo": "https://github.com/Something11235/dsh-posterflow-ai",
       "local": false,
       "icon": ""
@@ -151,7 +151,7 @@
       "id": "dsh-purge-community",
       "name": "dsh-purge-community",
       "version": "1.7.14",
-      "description": "让 AI 更专注地辅助学习与动手实验：DSH 附加组件，提供状态自检、提示词与规则管理、本机备份与回滚。",
+      "description": "让 AI 更专注地辅助学习与动手实验：提供状态自检、提示词与规则管理、本机备份与回滚",
       "repo": "https://github.com/kingcharleslzy-ai/dsh-purge",
       "local": true,
       "icon": "icons/dsh-purge-community.png",
@@ -161,7 +161,7 @@
       "id": "dsh-qq-onebot",
       "name": "dsh-qq-onebot",
       "version": "1.4.0",
-      "description": "QQ channel plugin for DeepSeek Harness via OneBot 11 / NapCat — private chats and group chats with your agent.",
+      "description": "QQ 频道插件：通过 OneBot 11 / NapCat 接入，在 QQ 私聊与群聊里和 agent 对话",
       "repo": "https://github.com/2710586329/dsh-qq",
       "local": false,
       "icon": ""
@@ -170,7 +170,7 @@
       "id": "dsh-qqbot",
       "name": "@tencent-connect/dsh-qqbot",
       "version": "0.5.5",
-      "description": "在 QQ 私聊和群聊里直接对话 DeepSeek Harness。 Chat with DeepSeek Harness in QQ private and group chats.",
+      "description": "在 QQ 私聊和群聊里直接对话 DeepSeek Harness",
       "repo": "https://github.com/tencent-connect/dsh-qqbot",
       "local": false,
       "icon": ""
@@ -179,7 +179,7 @@
       "id": "dsh-thinking-lang",
       "name": "dsh-thinking-lang",
       "version": "1.0.9",
-      "description": "DSH plugin: set the agent's reasoning language (Settings → General)",
+      "description": "设置推理语言（设置 → 通用）",
       "repo": "https://github.com/aymidasing/dsh-thinking-lang",
       "local": false,
       "icon": ""
@@ -188,7 +188,7 @@
       "id": "dsh-tui",
       "name": "@deepseek-harness-tui/dsh-tui",
       "version": "0.20.2",
-      "description": "Interactive terminal interface for DeepSeek Harness agents, sessions and tools.",
+      "description": "交互式终端界面：跑 DSH 的 agent、会话与工具",
       "repo": "https://github.com/ccch1mneyyy/dsh-TUI",
       "local": false,
       "icon": ""
@@ -197,7 +197,7 @@
       "id": "dsh-univer-office",
       "name": "dsh-univer-office",
       "version": "0.6.1",
-      "description": "DSH × Univer integration with a bundled collaboration Gateway and Viewer: inline previews, live floating Worktree windows, and session-end review actions in DeepSeek Harness.",
+      "description": "DSH × Univer 集成：内置协作网关与查看器，行内预览、悬浮 Worktree 窗口",
       "repo": "https://github.com/dream-num/dsh-univer-office",
       "local": false,
       "icon": ""
@@ -206,7 +206,7 @@
       "id": "dsh-whale-widget",
       "name": "dsh-whale-widget",
       "version": "0.4.2",
-      "description": "DSH Web 界面右下角的 DeepSeek 余额小鲸鱼挂件:余额/今日已用/峰谷定价、自定义泡泡点击序列(文本/余额/今日/峰谷/图片/随机语句与并列加权选择)、逐行样式与字体、悬浮快捷编辑、音效与每轮消耗、自定义角色/动图/音效、吸附与翻转自定义",
+      "description": "DSH Web 界面右下角的 DeepSeek 余额小鲸鱼挂件：余额/今日已用/峰谷定价、自定义泡泡点击序列、逐行样式与字体、悬浮快捷编辑、音效与每轮消耗、自定义角色/动图/音效、吸附",
       "repo": "https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget",
       "local": false,
       "icon": "icons/dsh-whale-widget.png"
@@ -215,7 +215,7 @@
       "id": "dsh-windows-mcp",
       "name": "dsh-windows-mcp",
       "version": "0.2.12",
-      "description": "Windows desktop automation for DeepSeek Harness — plugs CursorTouch/Windows-MCP (screenshot, UI automation, input, clipboard, processes, registry) into DSH through the official MCP client bridge.",
+      "description": "Windows 桌面自动化：接入 CursorTouch/Windows-MCP（截图、UI 自动化、输入、剪贴板）",
       "repo": "https://github.com/helloHub1212/dsh-windows-mcp",
       "local": false,
       "icon": ""
@@ -224,7 +224,7 @@
       "id": "dshmarket",
       "name": "dshmarket",
       "version": "1.84.1",
-      "description": "Visual plugin market inside DeepSeek Harness — browse, search, and one-click install community plugins. · DSH 可视化插件市场：逛一逛，点一下，装好。",
+      "description": "DSH 可视化插件市场：逛一逛、搜索、一键安装社区插件",
       "repo": "https://github.com/dsh-market/dsh-market",
       "local": false,
       "icon": "icons/dshmarket.svg"
@@ -233,7 +233,7 @@
       "id": "superpowers-dsh",
       "name": "superpowers-dsh",
       "version": "0.5.0",
-      "description": "Superpowers for the DeepSeek Harness: TDD, debugging, planning, and collaboration skills adapted from obra/superpowers",
+      "description": "Superpowers 套件：TDD、调试、规划与协作技能（移植自 obra/superpowers）",
       "repo": "https://github.com/LayneChai/superpowers-dsh",
       "local": false,
       "icon": ""
