@@ -101,8 +101,8 @@
 
   <footer>
     <b>怎么用</b><br>
-    1. 点卡片上的「一键安装」，命令会复制到剪贴板 → 在终端（PowerShell / cmd）里粘贴回车。需要本机有 <code>dsh</code> 和 <code>node</code>。<br>
-    2. 或者点「.cmd」，下载后双击运行（默认装到 <code>desktop</code> profile；可在命令行传 <code>web</code> 等）。<br>
+    1. 点卡片上的「一键安装」，复制的是 <b>PowerShell 一行命令</b>：没拉过仓库会自动 clone 到 <code>%TEMP%\dsh-plugin-pack</code>，再调安装器。在 PowerShell 里粘贴回车即可。需要本机有 <code>dsh</code>、<code>node</code>、<code>git</code>。<br>
+    2. 或者点「.cmd」，下载后双击运行（同样会自动拉取仓库；默认装到 <code>desktop</code> profile，可用 <code>install-xxx.cmd web</code> 指定）。<br>
     3. 「一键全装」= 装清单里全部 26 个插件，完成后重启 DSH 生效。<br>
     <br>
     仓库里的 <code>scripts/install.mjs</code> 会调 <code>dsh plugin add</code>，并自动把插件写进 <code>dsh.profile.bundles</code>（不然装了也不会加载）。<br>
@@ -140,9 +140,10 @@ function fallbackCopy(text) {
 }
 
 function cmdOf(p, all) {
-  return all
-    ? `node scripts/install.mjs --profile desktop --all`
-    : `node scripts/install.mjs --profile desktop --id ${p.id}`;
+  const repo = 'https://github.com/luzi2333/dsh-plugin-pack.git';
+  const tail = all ? '--all' : `--id ${p.id}`;
+  // PowerShell 一行：没拉过仓库就先拉，再调安装器
+  return `$d="$env:TEMP\\dsh-plugin-pack"; if(!(Test-Path "$d\\scripts\\install.mjs")){git clone --depth 1 ${repo} $d}; node "$d\\scripts\\install.mjs" --profile desktop ${tail}`;
 }
 
 function render(list) {
@@ -172,7 +173,7 @@ function render(list) {
       await copy(cmd);
       b.textContent = '已复制 ✓';
       setTimeout(() => { b.textContent = '一键安装'; }, 1800);
-      toastMsg(`已复制命令：${cmd}  →  粘贴到终端执行`);
+      toastMsg('已复制 PowerShell 命令 → 粘贴回车执行（首次会自动拉取仓库）');
     });
   }
 }
@@ -185,7 +186,7 @@ q.addEventListener('input', () => {
 
 document.getElementById('allCopy').addEventListener('click', async () => {
   await copy(cmdOf(null, true));
-  toastMsg('已复制一键全装命令  →  粘贴到终端执行');
+  toastMsg('已复制一键全装命令（PowerShell）→ 粘贴回车执行');
 });
 
 render(PLUGINS);

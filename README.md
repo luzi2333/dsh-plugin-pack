@@ -11,9 +11,9 @@
 
 **方式一：网页**
 
-1. 打开 `index.html`（或 GitHub Pages 上的地址）
-2. 点「一键安装」→ 命令复制到剪贴板 → 在终端粘贴回车
-3. 或点卡片上的 `.cmd` 下载 → 双击运行
+1. 打开 <https://luzi2333.github.io/dsh-plugin-pack/>（或本地 `index.html`）
+2. 点「一键安装」→ 复制的是 **PowerShell 一行命令**：没拉过仓库会自动 clone 到 `%TEMP%\dsh-plugin-pack`，再调安装器 → 在 PowerShell 里粘贴回车
+3. 或点卡片上的 `.cmd` 下载 → 双击运行（同样会自动拉取仓库）
 
 **方式二：命令行**
 
